@@ -51,8 +51,8 @@ export default function WhyChooseUs() {
             <ResponsiveImage
               image={images.whyPlant}
               sizes="(min-width: 1024px) 380px, 300px"
-              alt="Snake plant in a white ceramic pot"
-              className="aspect-[3/4] w-full object-cover object-bottom mix-blend-multiply brightness-[1.06] [mask-image:radial-gradient(ellipse_62%_70%_at_50%_52%,#000_55%,transparent_100%)]"
+              alt="Leafy palm in a white ceramic pot"
+              className="h-auto w-full object-contain object-center"
             />
           </div>
 

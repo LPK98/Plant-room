@@ -37,7 +37,7 @@ const img = (name: ImageName): ImageAsset => {
 
 export const images = {
   hero: img('hero-living-room'),
-  whyPlant: img('why-snake-plant'),
+  whyPlant: img('why-palm-plant'),
   categoryBackground: img('category-bg-jungle'),
   categoryIndoor: img('category-indoor'),
   categoryGarden: img('category-garden'),

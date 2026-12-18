@@ -401,14 +401,13 @@
     ],
     "fallback": 1200
   },
-  "why-snake-plant": {
-    "width": 900,
-    "height": 1350,
+  "why-palm-plant": {
+    "width": 550,
+    "height": 714,
     "widths": [
       400,
-      600,
-      900
+      550
     ],
-    "fallback": 900
+    "fallback": 550
   }
 }

@@ -9,7 +9,6 @@ paths in `src/data/images.ts`.
 | File | Unsplash photo ID |
 | --- | --- |
 | hero-living-room.jpg | photo-1592150621744-aca64f48394a |
-| why-snake-plant.jpg | photo-1611211232932-da3113c5b960 |
 | category-bg-jungle.jpg | photo-1470058869958-2a77ade41c02 |
 | category-indoor.jpg | photo-1567225557594-88d73e55f2cb |
 | category-garden.jpg | photo-1585320806297-9794b3e4eeae |
@@ -52,6 +51,12 @@ Original URL pattern: `https://images.unsplash.com/<photo ID>`
 | File | Source | Author | Licence |
 | --- | --- | --- | --- |
 | product-peace-lily.jpg | [File:Spathiphyllum wallisii (2) 2015.jpg](https://commons.wikimedia.org/wiki/File:Spathiphyllum_wallisii_(2)_2015.jpg) | DAR7 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+## Supplied by the site owner
+
+| File | Notes |
+| --- | --- |
+| why-palm-plant.png | Cut-out palm on a transparent background, trimmed to the plant. Source and licence to be recorded by the owner. |
 
 Customer portraits are stock photos used as stand-ins; swap them for real,
 consented customer photos before launch.

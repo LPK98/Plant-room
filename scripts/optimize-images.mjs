@@ -81,7 +81,10 @@ async function main() {
       const resized = input.clone().resize({ width: w, withoutEnlargement: true });
       const avif = await resized.clone().avif(avifOptions).toFile(path.join(OUT, `${name}-${w}.avif`));
       await resized.clone().webp(webpOptions).toFile(path.join(OUT, `${name}-${w}.webp`));
-      if (w === fallback) await resized.clone().jpeg(JPEG).toFile(path.join(OUT, `${name}-${w}.jpg`));
+      // JPEG has no alpha: flatten transparent sources (cut-out PNGs) onto the page's white
+      // instead of sharp's default black. A no-op for opaque photos.
+      if (w === fallback)
+        await resized.clone().flatten({ background: '#ffffff' }).jpeg(JPEG).toFile(path.join(OUT, `${name}-${w}.jpg`));
       if (w === widths[widths.length - 1]) after += avif.size;
     }
     before += size;
