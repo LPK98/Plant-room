@@ -1,6 +1,7 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useState, type FormEvent } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { images } from '../data/images';
+import ResponsiveImage from './ResponsiveImage';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -12,6 +13,13 @@ export default function Newsletter() {
   const [status, setStatus] = useState<Status>('idle');
   const errorId = useId();
 
+  // Simulated request until the backend exists; cleared if the section unmounts first.
+  useEffect(() => {
+    if (status !== 'submitting') return;
+    const t = window.setTimeout(() => setStatus('success'), 700);
+    return () => window.clearTimeout(t);
+  }, [status]);
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const value = email.trim();
@@ -20,16 +28,14 @@ export default function Newsletter() {
 
     setError('');
     setStatus('submitting');
-    // Simulated request until the backend exists.
-    window.setTimeout(() => setStatus('success'), 700);
   };
 
   return (
     <section className="relative isolate overflow-hidden py-24 lg:py-32" aria-labelledby="newsletter-title">
-      <img
-        src={images.newsletter}
+      <ResponsiveImage
+        image={images.newsletter}
+        sizes="(min-width: 768px) 100vw, 640px"
         alt=""
-        loading="lazy"
         className="absolute inset-0 -z-20 size-full object-cover object-[center_40%]"
       />
       <div className="absolute inset-0 -z-10 bg-forest/55" aria-hidden />

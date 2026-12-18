@@ -1,12 +1,18 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Check, Heart, ShoppingBasket } from 'lucide-react';
+import ResponsiveImage from './ResponsiveImage';
 import { formatPrice, type Product } from '../data/products';
-import { useCart } from '../context/CartContext';
+import { useCartActions } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
 
-export default function ProductCard({ product }: { product: Product }) {
-  const { addItem } = useCart();
+/** Card is ~240px wide in the 4-column grid, ~30vw in 3 columns, ~45vw in 2 columns. */
+const PRODUCT_IMAGE_SIZES = '(min-width: 1024px) 240px, (min-width: 768px) 30vw, 45vw';
+
+// Memoised: the Shop grid re-renders on every search keystroke and filter change,
+// and cards whose product did not change can skip that work.
+export default memo(function ProductCard({ product }: { product: Product }) {
+  const { addItem } = useCartActions();
   const wishlist = useWishlist();
   const notify = useToast();
   const [justAdded, setJustAdded] = useState(false);
@@ -41,10 +47,10 @@ export default function ProductCard({ product }: { product: Product }) {
       />
 
       <div className="relative mx-3 overflow-hidden rounded-xl bg-white shadow-soft transition-transform duration-500 group-hover:-translate-y-1.5 sm:mx-4">
-        <img
-          src={product.image}
+        <ResponsiveImage
+          image={product.image}
+          sizes={PRODUCT_IMAGE_SIZES}
           alt={`${product.name} (${product.botanicalName}) in a pot`}
-          loading="lazy"
           className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
         {discount > 0 ? (
@@ -112,4 +118,4 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
     </article>
   );
-}
+});

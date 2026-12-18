@@ -1,4 +1,4 @@
-import { images } from './images';
+import { images, type ImageAsset } from './images';
 
 export interface BlogSection {
   heading: string;
@@ -13,7 +13,7 @@ export interface BlogPost {
   date: string; // ISO date
   readTime: string;
   excerpt: string;
-  image: string;
+  image: ImageAsset;
   intro: string;
   sections: BlogSection[];
 }

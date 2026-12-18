@@ -1,4 +1,4 @@
-import { images } from './images';
+import { images, type ImageAsset } from './images';
 
 export interface Testimonial {
   id: string;
@@ -6,7 +6,7 @@ export interface Testimonial {
   role: string;
   rating: number;
   quote: string;
-  image: string;
+  image: ImageAsset;
 }
 
 export const testimonials: Testimonial[] = [

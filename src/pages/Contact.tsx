@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { CheckCircle2, ChevronDown, Clock, Loader2, Mail, MapPin, Phone } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
@@ -45,6 +45,13 @@ export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
 
+  // Simulated request until the backend exists; cleared if the page unmounts first.
+  useEffect(() => {
+    if (status !== 'sending') return;
+    const t = window.setTimeout(() => setStatus('sent'), 800);
+    return () => window.clearTimeout(t);
+  }, [status]);
+
   const set = (key: keyof Fields) => (value: string) => {
     setFields((f) => ({ ...f, [key]: value }));
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
@@ -56,7 +63,6 @@ export default function Contact() {
     setErrors(found);
     if (Object.keys(found).length) return;
     setStatus('sending');
-    window.setTimeout(() => setStatus('sent'), 800);
   };
 
   const info = [

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { testimonials, type Testimonial } from '../data/testimonials';
+import ResponsiveImage from './ResponsiveImage';
 
 /** Number of cards per page: 1 on small screens, 2 from md up. */
 function usePerPage() {
@@ -31,10 +32,10 @@ function TestimonialCard({ t }: { t: Testimonial }) {
     <figure className="relative h-full pt-10">
       <div className="absolute inset-x-0 top-10 bottom-0 rounded-2xl bg-white shadow-card ring-1 ring-line/70" aria-hidden />
       <div className="relative flex gap-4 px-4 pb-6 sm:gap-6 sm:px-5">
-        <img
-          src={t.image}
+        <ResponsiveImage
+          image={t.image}
+          sizes="(min-width: 768px) 170px, 36vw"
           alt={`Portrait of ${t.name}`}
-          loading="lazy"
           className="-mt-10 aspect-[4/5] w-[36%] max-w-[170px] shrink-0 self-start rounded-xl object-cover shadow-soft"
         />
         <div className="relative flex-1 pt-6">

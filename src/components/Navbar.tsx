@@ -8,6 +8,7 @@ import { formatPrice, products } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useOverlay } from '../hooks/useOverlay';
+import ResponsiveImage from './ResponsiveImage';
 
 const iconButton =
   'relative grid size-9 place-items-center rounded-full border border-forest/15 bg-white text-forest transition-colors hover:border-forest hover:bg-forest hover:text-white';
@@ -216,7 +217,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
                 to={`/shop?q=${encodeURIComponent(p.name)}`}
                 className="flex items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-cream"
               >
-                <img src={p.image} alt="" className="size-11 rounded-md object-cover" />
+                <ResponsiveImage image={p.image} sizes="44px" alt="" className="size-11 rounded-md object-cover" />
                 <span className="flex-1">
                   <span className="block font-serif font-medium text-forest">{p.name}</span>
                   <span className="block text-xs text-muted italic">{p.botanicalName}</span>

@@ -5,6 +5,7 @@ import BlogCard from '../components/BlogCard';
 import Button from '../components/Button';
 import { images } from '../data/images';
 import { blogPosts } from '../data/blogPosts';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 const essentials: { icon: LucideIcon; title: string; text: string }[] = [
   {
@@ -69,10 +70,10 @@ export default function PlantCare() {
 
       <section className="bg-mint/60 py-16 lg:py-24" aria-labelledby="repot-title">
         <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <img
-            src={images.careRepotting}
+          <ResponsiveImage
+            image={images.careRepotting}
+            sizes="(min-width: 1024px) 560px, 100vw"
             alt="Trowel scooping fresh potting soil beside a plant"
-            loading="lazy"
             className="aspect-[4/3] w-full rounded-2xl object-cover shadow-card"
           />
           <div>

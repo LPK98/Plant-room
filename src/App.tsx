@@ -1,15 +1,20 @@
+import { lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import Shop from './pages/Shop';
-import PlantCare from './pages/PlantCare';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import BlogPost from './pages/BlogPost';
-import NotFound from './pages/NotFound';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { ToastProvider } from './context/ToastContext';
+import { loadAbout, loadBlogPost, loadContact, loadNotFound, loadPlantCare, loadShop } from './routes';
+
+// Home is the main landing page, so it ships in the entry bundle (no extra round trip
+// before the hero renders). Secondary pages load on demand; see routes.ts for prefetching.
+const Shop = lazy(loadShop);
+const PlantCare = lazy(loadPlantCare);
+const About = lazy(loadAbout);
+const Contact = lazy(loadContact);
+const BlogPost = lazy(loadBlogPost);
+const NotFound = lazy(loadNotFound);
 
 export default function App() {
   return (

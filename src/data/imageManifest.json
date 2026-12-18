@@ -1,0 +1,414 @@
+{
+  "about-plant-shop": {
+    "width": 1200,
+    "height": 1800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "fallback": 1200
+  },
+  "about-seedlings": {
+    "width": 900,
+    "height": 600,
+    "widths": [
+      400,
+      600,
+      900
+    ],
+    "fallback": 900
+  },
+  "blog-air-purifying": {
+    "width": 800,
+    "height": 600,
+    "widths": [
+      400,
+      600,
+      800
+    ],
+    "fallback": 800
+  },
+  "blog-beginner-plants": {
+    "width": 800,
+    "height": 600,
+    "widths": [
+      400,
+      600,
+      800
+    ],
+    "fallback": 800
+  },
+  "blog-low-light": {
+    "width": 800,
+    "height": 600,
+    "widths": [
+      400,
+      600,
+      800
+    ],
+    "fallback": 800
+  },
+  "blog-watering": {
+    "width": 800,
+    "height": 600,
+    "widths": [
+      400,
+      600,
+      800
+    ],
+    "fallback": 800
+  },
+  "care-repotting": {
+    "width": 900,
+    "height": 700,
+    "widths": [
+      400,
+      600,
+      900
+    ],
+    "fallback": 900
+  },
+  "category-bg-jungle": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1800
+    ],
+    "fallback": 1200
+  },
+  "category-garden": {
+    "width": 700,
+    "height": 700,
+    "widths": [
+      400,
+      560,
+      700
+    ],
+    "fallback": 700
+  },
+  "category-indoor": {
+    "width": 700,
+    "height": 700,
+    "widths": [
+      400,
+      560,
+      700
+    ],
+    "fallback": 700
+  },
+  "contact-interior": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "fallback": 1200
+  },
+  "customer-daniel": {
+    "width": 500,
+    "height": 600,
+    "widths": [
+      200,
+      340,
+      500
+    ],
+    "fallback": 500
+  },
+  "customer-emily": {
+    "width": 500,
+    "height": 600,
+    "widths": [
+      200,
+      340,
+      500
+    ],
+    "fallback": 500
+  },
+  "customer-olivia": {
+    "width": 500,
+    "height": 600,
+    "widths": [
+      200,
+      340,
+      500
+    ],
+    "fallback": 500
+  },
+  "customer-sarah": {
+    "width": 500,
+    "height": 600,
+    "widths": [
+      200,
+      340,
+      500
+    ],
+    "fallback": 500
+  },
+  "footer-ferns": {
+    "width": 1600,
+    "height": 2399,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "fallback": 1200
+  },
+  "hero-living-room": {
+    "width": 2000,
+    "height": 1303,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600,
+      2000
+    ],
+    "fallback": 1280
+  },
+  "newsletter-green-room": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "fallback": 1200
+  },
+  "product-aloe-vera": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-anthurium": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-blue-cactus": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-boxwood-topiary": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-caladium": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-ficus-lyrata": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-garden-fern": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-haworthia": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-lucky-bamboo": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-peace-lily": {
+    "width": 960,
+    "height": 1078,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-philodendron": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-pilea": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-pothos": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-rubber-plant": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-snake-plant": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-spider-plant": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "product-zz-plant": {
+    "width": 800,
+    "height": 800,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      800
+    ],
+    "fallback": 800
+  },
+  "promo-plants-shelf": {
+    "width": 1400,
+    "height": 933,
+    "widths": [
+      480,
+      800,
+      1200,
+      1400
+    ],
+    "fallback": 1200
+  },
+  "why-snake-plant": {
+    "width": 900,
+    "height": 1350,
+    "widths": [
+      400,
+      600,
+      900
+    ],
+    "fallback": 900
+  }
+}

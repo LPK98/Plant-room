@@ -15,21 +15,27 @@ export interface CartLine {
 
 export type DrawerTab = 'cart' | 'wishlist';
 
-interface CartContextValue {
+interface CartState {
   lines: CartLine[];
   count: number;
   subtotal: number;
+  isInCart: (productId: string) => boolean;
+  drawer: { open: boolean; tab: DrawerTab };
+}
+
+interface CartActions {
   addItem: (productId: string, quantity?: number) => void;
   removeItem: (productId: string) => void;
   setQuantity: (productId: string, quantity: number) => void;
   clear: () => void;
-  isInCart: (productId: string) => boolean;
-  drawer: { open: boolean; tab: DrawerTab };
   openDrawer: (tab?: DrawerTab) => void;
   closeDrawer: () => void;
 }
 
-const CartContext = createContext<CartContextValue | null>(null);
+// State and actions live in separate contexts: the actions never change, so components
+// that only add to the cart (every ProductCard) do not re-render when the cart or drawer changes.
+const CartStateContext = createContext<CartState | null>(null);
+const CartActionsContext = createContext<CartActions | null>(null);
 
 const MAX_QTY = 20;
 
@@ -70,7 +76,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const openDrawer = useCallback((tab: DrawerTab = 'cart') => setDrawer({ open: true, tab }), []);
   const closeDrawer = useCallback(() => setDrawer((d) => ({ ...d, open: false })), []);
 
-  const value = useMemo<CartContextValue>(() => {
+  const actions = useMemo<CartActions>(
+    () => ({ addItem, removeItem, setQuantity, clear, openDrawer, closeDrawer }),
+    [addItem, removeItem, setQuantity, clear, openDrawer, closeDrawer],
+  );
+
+  const state = useMemo<CartState>(() => {
     const lines = items.flatMap((item) => {
       const product = getProduct(item.productId);
       return product ? [{ product, quantity: item.quantity, lineTotal: product.price * item.quantity }] : [];
@@ -79,22 +90,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
       lines,
       count: lines.reduce((sum, l) => sum + l.quantity, 0),
       subtotal: lines.reduce((sum, l) => sum + l.lineTotal, 0),
-      addItem,
-      removeItem,
-      setQuantity,
-      clear,
       isInCart: (id) => items.some((i) => i.productId === id),
       drawer,
-      openDrawer,
-      closeDrawer,
     };
-  }, [items, drawer, addItem, removeItem, setQuantity, clear, openDrawer, closeDrawer]);
+  }, [items, drawer]);
 
-  return <CartContext value={value}>{children}</CartContext>;
+  return (
+    <CartActionsContext value={actions}>
+      <CartStateContext value={state}>{children}</CartStateContext>
+    </CartActionsContext>
+  );
 }
 
-export function useCart() {
-  const ctx = useContext(CartContext);
-  if (!ctx) throw new Error('useCart must be used inside <CartProvider>');
+/** Stable cart actions only; using this does not subscribe to cart contents. */
+export function useCartActions() {
+  const ctx = useContext(CartActionsContext);
+  if (!ctx) throw new Error('useCartActions must be used inside <CartProvider>');
   return ctx;
+}
+
+/** Cart contents, drawer state and actions. */
+export function useCart() {
+  const state = useContext(CartStateContext);
+  const actions = useContext(CartActionsContext);
+  if (!state || !actions) throw new Error('useCart must be used inside <CartProvider>');
+  return { ...state, ...actions };
 }

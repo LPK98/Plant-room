@@ -1,0 +1,10 @@
+# Cache headers for hosts that read a _headers file (Netlify, Cloudflare Pages).
+# Other hosts: apply the same rules in their own config (see README).
+
+# Vite output: file names contain a content hash, so they can be cached forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos: names are stable (not hashed), so cache for 30 days and revalidate in the background.
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

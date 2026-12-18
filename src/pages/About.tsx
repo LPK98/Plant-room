@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading';
 import StatsCards from '../components/StatsCards';
 import Button from '../components/Button';
 import { images } from '../data/images';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 const values: { icon: LucideIcon; title: string; text: string }[] = [
   {
@@ -55,10 +56,10 @@ export default function About() {
               Explore the collection
             </Button>
           </div>
-          <img
-            src={images.aboutSeedlings}
+          <ResponsiveImage
+            image={images.aboutSeedlings}
+            sizes="(min-width: 1024px) 560px, 100vw"
             alt="Hands planting seedlings in small nursery pots"
-            loading="lazy"
             className="aspect-[4/3] w-full rounded-2xl object-cover shadow-card"
           />
         </div>

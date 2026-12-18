@@ -1,4 +1,4 @@
-import { images } from './images';
+import { images, type ImageAsset } from './images';
 
 export type ProductTag = 'new' | 'sale' | 'easy-care';
 export type ProductCategory = 'indoor' | 'outdoor';
@@ -9,7 +9,7 @@ export interface Product {
   botanicalName: string;
   price: number;
   originalPrice?: number;
-  image: string;
+  image: ImageAsset;
   category: ProductCategory;
   tags: ProductTag[];
   light: 'Low light' | 'Bright indirect' | 'Full sun' | 'Partial shade';

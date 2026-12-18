@@ -7,6 +7,7 @@ import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
 import { formatPrice } from '../data/products';
 import { useOverlay } from '../hooks/useOverlay';
+import ResponsiveImage from './ResponsiveImage';
 
 export const FREE_SHIPPING_THRESHOLD = 50;
 
@@ -120,7 +121,7 @@ function CartPanel() {
       <ul className="flex-1 divide-y divide-line overflow-y-auto px-6">
         {lines.map(({ product, quantity, lineTotal }) => (
           <li key={product.id} className="flex gap-4 py-4">
-            <img src={product.image} alt={product.name} className="size-20 rounded-lg bg-card object-cover" />
+            <ResponsiveImage image={product.image} sizes="80px" alt={product.name} className="size-20 rounded-lg bg-card object-cover" />
             <div className="flex flex-1 flex-col">
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -213,7 +214,7 @@ function WishlistPanel() {
     <ul className="flex-1 divide-y divide-line overflow-y-auto px-6">
       {items.map((product) => (
         <li key={product.id} className="flex items-center gap-4 py-4">
-          <img src={product.image} alt={product.name} className="size-20 rounded-lg bg-card object-cover" />
+          <ResponsiveImage image={product.image} sizes="80px" alt={product.name} className="size-20 rounded-lg bg-card object-cover" />
           <div className="flex-1">
             <p className="font-serif font-semibold text-forest">{product.name}</p>
             <p className="text-sm text-forest">{formatPrice(product.price)}</p>

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, PackageCheck, Search, Sprout, X } from 'lucide-r
 import Button from './Button';
 import { useOverlay } from '../hooks/useOverlay';
 import { images } from '../data/images';
+import ResponsiveImage from './ResponsiveImage';
 
 const steps = [
   {
@@ -43,7 +44,13 @@ export default function HowItWorksModal({ open, onClose }: { open: boolean; onCl
         className="absolute inset-0 animate-fade-in bg-forest-deep/70 backdrop-blur-sm"
       />
       <div className="relative grid w-full max-w-3xl animate-fade-in overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-2">
-        <img src={current.image} alt="" className="h-52 w-full object-cover md:h-full" />
+        <ResponsiveImage
+          image={current.image}
+          sizes="(min-width: 768px) 384px, 100vw"
+          loading="eager"
+          alt=""
+          className="h-52 w-full object-cover md:h-full"
+        />
         <div className="flex flex-col p-7 sm:p-9">
           <button
             type="button"

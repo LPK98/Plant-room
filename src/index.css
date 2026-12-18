@@ -74,6 +74,15 @@
     text-wrap: balance;
   }
 
+  /* <ResponsiveImage> wraps its <img> in <picture>; let the <img> lay out as a direct child. */
+  picture {
+    display: contents;
+  }
+  /* Otherwise the (empty) <source> elements become grid/flex items themselves. */
+  picture > source {
+    display: none;
+  }
+
   ::selection {
     @apply bg-mint text-forest;
   }

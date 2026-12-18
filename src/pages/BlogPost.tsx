@@ -4,6 +4,7 @@ import BlogCard from '../components/BlogCard';
 import Button from '../components/Button';
 import NotFound from './NotFound';
 import { blogPosts, formatDate, getBlogPost } from '../data/blogPosts';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 export default function BlogPost() {
   const { slug = '' } = useParams();
@@ -31,7 +32,13 @@ export default function BlogPost() {
         </header>
 
         <div className="container-page mt-10 max-w-5xl">
-          <img src={post.image} alt="" className="aspect-[16/9] w-full rounded-2xl object-cover shadow-card" />
+          <ResponsiveImage
+            image={post.image}
+            sizes="(min-width: 1088px) 960px, 100vw"
+            priority
+            alt=""
+            className="aspect-[16/9] w-full rounded-2xl object-cover shadow-card"
+          />
         </div>
 
         <div className="container-page mt-12 max-w-3xl space-y-10">

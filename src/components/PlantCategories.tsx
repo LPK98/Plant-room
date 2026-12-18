@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Button from './Button';
 import { images } from '../data/images';
+import ResponsiveImage from './ResponsiveImage';
 
 const categories = [
   {
@@ -24,10 +25,12 @@ const categories = [
 export default function PlantCategories() {
   return (
     <section className="relative isolate overflow-hidden py-16 lg:py-24" aria-label="Featured plant categories">
-      <img
-        src={images.categoryBackground}
+      {/* On phones the photo is almost entirely behind the two blurred glass cards and a 70% tint,
+          so a ~1200px file is visually identical to the full-size one there. */}
+      <ResponsiveImage
+        image={images.categoryBackground}
+        sizes="(min-width: 768px) 100vw, 480px"
         alt=""
-        loading="lazy"
         className="absolute inset-0 -z-20 size-full object-cover"
       />
       <div className="absolute inset-0 -z-10 bg-forest/70" aria-hidden />
@@ -50,10 +53,10 @@ export default function PlantCategories() {
               </Button>
             </div>
             <div className="order-1 overflow-hidden rounded-xl sm:order-2">
-              <img
-                src={c.image}
+              <ResponsiveImage
+                image={c.image}
+                sizes="(min-width: 1024px) 190px, (min-width: 640px) 170px, calc(100vw - 80px)"
                 alt={c.alt}
-                loading="lazy"
                 className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-square sm:w-[170px] lg:w-[190px]"
               />
             </div>

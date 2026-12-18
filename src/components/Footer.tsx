@@ -4,13 +4,20 @@ import Logo from './Logo';
 import { SocialIcon, socialLinks } from './SocialIcons';
 import { contactInfo, footerColumns } from '../data/navigation';
 import { images } from '../data/images';
+import ResponsiveImage from './ResponsiveImage';
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="relative isolate overflow-hidden text-white">
-      <img src={images.footer} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" />
+      {/* Portrait photo under object-cover: on narrow screens the tall footer makes it render ~740px wide. */}
+      <ResponsiveImage
+        image={images.footer}
+        sizes="(min-width: 768px) 100vw, 740px"
+        alt=""
+        className="absolute inset-0 -z-20 size-full object-cover"
+      />
       <div className="absolute inset-0 -z-10 bg-forest-deep/70" aria-hidden />
       <div className="absolute inset-0 -z-10 bg-linear-to-b from-forest/20 to-forest-deep/60" aria-hidden />
 

@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Button from './Button';
 import { images } from '../data/images';
+import ResponsiveImage from './ResponsiveImage';
 
 export default function PromoBanner() {
   return (
@@ -10,10 +11,10 @@ export default function PromoBanner() {
     >
       {/* Photo: stacked on mobile, bleeding off the right edge on desktop */}
       <div className="relative h-64 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%]">
-        <img
-          src={images.promo}
+        <ResponsiveImage
+          image={images.promo}
+          sizes="(min-width: 1024px) 56vw, 100vw"
           alt="A row of healthy potted houseplants on a sideboard"
-          loading="lazy"
           className="size-full object-cover object-bottom"
         />
         <div

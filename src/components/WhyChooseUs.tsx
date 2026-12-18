@@ -1,6 +1,7 @@
 import { Headphones, RotateCcw, ShieldCheck, Truck, type LucideIcon } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { images } from '../data/images';
+import ResponsiveImage from './ResponsiveImage';
 
 interface Benefit {
   icon: LucideIcon;
@@ -47,10 +48,10 @@ export default function WhyChooseUs() {
           </ul>
 
           <div className="order-1 mx-auto w-full max-w-[300px] lg:order-2 lg:max-w-none">
-            <img
-              src={images.whyPlant}
+            <ResponsiveImage
+              image={images.whyPlant}
+              sizes="(min-width: 1024px) 380px, 300px"
               alt="Snake plant in a white ceramic pot"
-              loading="lazy"
               className="aspect-[3/4] w-full object-cover object-bottom mix-blend-multiply brightness-[1.06] [mask-image:radial-gradient(ellipse_62%_70%_at_50%_52%,#000_55%,transparent_100%)]"
             />
           </div>

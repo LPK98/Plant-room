@@ -1,21 +1,33 @@
-import { useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
 import { Play } from 'lucide-react';
 import Button from './Button';
 import StatsCards from './StatsCards';
-import HowItWorksModal from './HowItWorksModal';
-import { images } from '../data/images';
+import ResponsiveImage from './ResponsiveImage';
+import { HERO_SIZES, images } from '../data/images';
+import { loadHowItWorksModal } from '../routes';
+
+// The modal is only needed after a click, so it is split out of the initial bundle.
+const HowItWorksModal = lazy(loadHowItWorksModal);
 
 export default function Hero() {
   const [videoOpen, setVideoOpen] = useState(false);
+  // Mounted on first open and kept mounted, so the current step survives closing (as before).
+  const [modalMounted, setModalMounted] = useState(false);
   const closeVideo = useCallback(() => setVideoOpen(false), []);
+  const openVideo = () => {
+    setModalMounted(true);
+    setVideoOpen(true);
+  };
 
   return (
     <section className="relative isolate overflow-hidden bg-forest" aria-labelledby="hero-title">
-      <img
-        src={images.hero}
+      {/* LCP image: eager, high priority, and preloaded from index.html (see vite.config.ts). */}
+      <ResponsiveImage
+        image={images.hero}
+        sizes={HERO_SIZES}
+        priority
         alt="Bright living room filled with lush potted plants and hanging lights"
         className="absolute inset-0 -z-20 size-full object-cover object-[60%_center]"
-        fetchPriority="high"
       />
       {/* Sage tint + left-side readability gradient */}
       <div className="absolute inset-0 -z-10 bg-[#7d9a83]/40 mix-blend-multiply" aria-hidden />
@@ -42,7 +54,13 @@ export default function Hero() {
             <Button to="/shop" size="lg" className="border border-white/15 px-8">
               Shop Now
             </Button>
-            <button type="button" onClick={() => setVideoOpen(true)} className="group flex items-center gap-3 text-left text-white">
+            <button
+              type="button"
+              onClick={openVideo}
+              onPointerEnter={loadHowItWorksModal}
+              onFocus={loadHowItWorksModal}
+              className="group flex items-center gap-3 text-left text-white"
+            >
               <span className="grid size-11 place-items-center rounded-full bg-white text-forest shadow-soft transition-transform group-hover:scale-105">
                 <Play className="ml-0.5 size-4 fill-forest" />
               </span>
@@ -58,7 +76,11 @@ export default function Hero() {
         <StatsCards className="mt-auto pt-14 lg:max-w-[1000px]" />
       </div>
 
-      <HowItWorksModal open={videoOpen} onClose={closeVideo} />
+      {modalMounted && (
+        <Suspense fallback={null}>
+          <HowItWorksModal open={videoOpen} onClose={closeVideo} />
+        </Suspense>
+      )}
     </section>
   );
 }
